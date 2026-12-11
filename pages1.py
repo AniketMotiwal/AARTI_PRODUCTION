@@ -170,7 +170,7 @@ body += sec(head('Facilities', 'What is on the floor') + grid([
     card('Smart manufacturing', 'Three-axis CNC milling, a seven-axis portable coordinate measuring machine, and 3D printing for rapid prototyping.', 'cpm-automation.jpg', 'Desktop CNC milling machine'),
     card('Process and safety automation', 'Rigs for flow, level and pressure control and for machine-safety design, used in courses for working engineers.', 'cpm-process.jpg', 'Process automation training kit'),
     card('Vision and inspection', 'Machine-vision stations for in-line inspection and traceability.', 'cpm-vision.jpg', 'Vision automation training kit'),
-    card('iFactory model line', 'A complete Industry 4.0 assembly line from planning to quality check, part of the national C4i4 network.', 'ifactory-quality.jpg', 'Quality check station on the iFactory line', 'ifactory.html', 'About the iFactory')]))
+    card('iFactory model line', 'A complete Industry 4.0 assembly line from planning to quality check, part of the national C4i4 network.', 'ifactory-line.jpg', 'The iFactory line, from the production area to the quality check station', 'ifactory.html', 'About the iFactory')]))
 body += sec(split(
     head('For industry', 'Four ways to use the Centre') + tick([
         '<b>Send us a problem.</b> Problem statements go to IIT Roorkee faculty as a Request for Proposals; the best concept notes become sponsored projects.',

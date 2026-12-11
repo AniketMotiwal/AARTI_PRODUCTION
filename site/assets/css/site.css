@@ -161,25 +161,21 @@ html.fx .hero figure:before{animation:fxfloat 9s ease-in-out infinite reverse}
 .fx-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--amber),var(--sky));z-index:60;pointer-events:none}
 @media(prefers-reduced-motion:reduce){html.fx .rv{opacity:1;transform:none;filter:none}html.fx .hero figure img,html.fx .hero figure:before{animation:none}.fx-canvas,.fx-bar{display:none}.card:hover img,.btn:hover,.chips li:hover{transform:none}}
 
-/* iFactory collage */
-.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
-.collage .tile{margin:0;position:relative;overflow:hidden;border-radius:14px;background:var(--tint);box-shadow:0 10px 30px -14px rgba(10,31,92,.35)}
-.collage .tile.big{grid-column:1/-1}
-.collage .tile img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
-.collage .tile.big img{aspect-ratio:16/10}
-.collage .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,21,63,.78));opacity:.85;transition:opacity .6s}
-.collage figcaption{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;color:#fff;font-size:.78rem;font-weight:600;line-height:1.3;transform:translateY(4px);transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.collage .tile.big figcaption{font-size:.95rem;left:18px;bottom:14px}
-.collage .tile:hover img{transform:scale(1.07)}.collage .tile:hover figcaption{transform:none}
-html.fx .collage .tile.big img{animation:kb 18s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
-.collage .live{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:var(--navy);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px 6px 10px;border-radius:30px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.collage .live i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
-.collage .badge10{position:absolute;right:-14px;top:calc(62% - 40px);z-index:3;background:var(--amber);color:#1b1300;border-radius:14px;padding:12px 16px;box-shadow:0 14px 30px -10px rgba(185,127,0,.6);text-align:left}
-.collage .badge10 b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1}.collage .badge10 span{font-size:.72rem;font-weight:600;display:block;margin-top:4px;max-width:12ch;line-height:1.25}
-html.fx .collage .badge10{animation:fxfloat 6s ease-in-out infinite}
-@media(max-width:600px){.collage{grid-template-columns:1fr 1fr}.collage .tile:last-of-type{display:none}.collage .badge10{right:8px}}
+/* iFactory photographs: slideshow with thumbnails */
+.ifs{position:relative}
+.ifs-main{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--tint);box-shadow:0 18px 40px -18px rgba(10,31,92,.45)}
+.ifs-slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity 1.2s cubic-bezier(.16,1,.3,1),transform 6s ease-out}
+.ifs-slide.on{opacity:1;transform:scale(1);z-index:1}
+.ifs-slide img{width:100%;height:100%;object-fit:cover}
+.ifs-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:2}
+.ifs-bar i{display:block;height:100%;width:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(0)}
+.ifs-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.ifs-thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--tint);aspect-ratio:4/3;opacity:.6;transition:opacity .4s,border-color .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.ifs-thumbs button img{width:100%;height:100%;object-fit:cover}
+.ifs-thumbs button:hover{opacity:.9;transform:translateY(-2px)}
+.ifs-thumbs button.on{opacity:1;border-color:var(--amber)}
+@media(max-width:600px){.ifs-thumbs{gap:6px}.ifs-thumbs button{border-radius:7px}}
+@media(prefers-reduced-motion:reduce){.ifs-slide{transition:opacity .3s;transform:none}}
 /* iFactory highlighted in the menu */
 .nav a[href="ifactory.html"]{position:relative}
 .nav a[href="ifactory.html"]:after{content:"";position:absolute;top:6px;right:0;width:7px;height:7px;border-radius:50%;background:#16a34a;animation:pulse 1.8s infinite}

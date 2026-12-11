@@ -250,3 +250,30 @@
     });
   }
 })();
+
+/* iFactory slideshow: moves to the next photograph every 4.5 seconds, pauses while the pointer is on it, and thumbnails pick a photograph */
+(function () {
+  var box = document.querySelector('.ifs');
+  if (!box) { return; }
+  var slides = box.querySelectorAll('.ifs-slide'), th = box.querySelectorAll('.ifs-thumbs button'), bar = box.querySelector('.ifs-bar i');
+  var n = slides.length, cur = 0, DUR = 4500, t0 = null, paused = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i) {
+    cur = (i + n) % n;
+    for (var k = 0; k < n; k++) { slides[k].classList.toggle('on', k === cur); th[k].classList.toggle('on', k === cur); }
+    t0 = null;
+  }
+  Array.prototype.forEach.call(th, function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  box.addEventListener('pointerenter', function () { paused = true; });
+  box.addEventListener('pointerleave', function () { paused = false; });
+  if (still) { if (bar) { bar.parentNode.style.display = 'none'; } return; }
+  var last = 0;
+  function tick(ts) {
+    var dt = last ? ts - last : 0; last = ts;
+    if (t0 === null) { t0 = 0; }
+    if (!paused && !document.hidden) { t0 += dt; }
+    if (bar) { bar.style.transform = 'scaleX(' + Math.min(1, t0 / DUR) + ')'; }
+    if (t0 >= DUR) { show(cur + 1); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();

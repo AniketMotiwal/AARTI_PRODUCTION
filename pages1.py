@@ -228,13 +228,16 @@ IF_ACT = sec(head('Monthly reports', 'What happened at the iFactory', 'Select a 
                 tabs, ''.join(month_panel(m, i == 0) for i, m in enumerate(IF_MONTHS))), '', 'activities')
 
 def collage():
-    # iFactory photo collage: one large photograph and three small ones, with a live badge
-    tiles = [('ifactory/nov-tata-steel-3.jpg', 'Tata Steel team at the collaborative robot on the iFactory line', 'Tata Steel at the iFactory, November 2026'),
-             ('ifactory-students.jpg', 'Students working on the assembly line of the iFactory', 'Students on the line'),
-             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station', 'Army engineers in training'),
-             ('ifactory/dec-shivalik-1.jpg', 'A large student group at the iFactory', 'A college visit')]
-    t = ''.join('<figure class="tile%s">%s<figcaption>%s</figcaption></figure>' % (' big' if i == 0 else '', img(src, alt, 880, 550), cap) for i, (src, alt, cap) in enumerate(tiles))
-    return '<div class="collage"><span class="live"><i></i>Live Industry 4.0 line</span>%s<div class="badge10"><b>1 of 10</b><span>iFactory centres in India</span></div></div>' % t
+    # iFactory photographs: a slideshow that moves on by itself, with small photographs below to pick one
+    tiles = [('ifactory/nov-tata-steel-3.jpg', 'Tata Steel team at the collaborative robot on the iFactory line'),
+             ('ifactory-students.jpg', 'Students working on the assembly line of the iFactory'),
+             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station'),
+             ('ifactory/dec-shivalik-1.jpg', 'A large student group at the iFactory'),
+             ('ifactory-quality.jpg', 'Visitors at the quality check station of the iFactory'),
+             ('ifactory/oct-iitr-training-3.jpg', 'Students assembling a product on the iFactory line')]
+    slides = ''.join('<div class="ifs-slide%s">%s</div>' % (' on' if i == 0 else '', img(src, alt, 880, 550, lazy=i > 0)) for i, (src, alt) in enumerate(tiles))
+    thumbs = ''.join('<button type="button" class="%s" aria-label="Show photograph %d of %d">%s</button>' % ('on' if i == 0 else '', i + 1, len(tiles), img(src, '', 880, 550)) for i, (src, alt) in enumerate(tiles))
+    return '<div class="ifs" aria-roledescription="carousel" aria-label="Photographs of the iFactory"><div class="ifs-main">%s<span class="ifs-bar"><i></i></span></div><div class="ifs-thumbs">%s</div></div>' % (slides, thumbs)
 
 body = sec(split(
     head('The iFactory', 'Learn Industry 4.0 on a factory that runs') +

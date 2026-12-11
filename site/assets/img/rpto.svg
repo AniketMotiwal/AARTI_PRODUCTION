@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 667" role="img" aria-label="Illustration of a quadcopter drone over fields">
+<rect width="1000" height="667" fill="#0a1f5c"/>
+<g fill="none" stroke="#18b4e6" stroke-opacity=".25" stroke-width="2"><path d="M0 520 Q250 470 500 520 T1000 520"/><path d="M0 570 Q250 520 500 570 T1000 570"/><path d="M0 620 Q250 570 500 620 T1000 620"/></g>
+<g stroke="#f2a900" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 10"><path d="M500 330 L420 520"/><path d="M500 330 L500 525"/><path d="M500 330 L580 520"/></g>
+<g stroke="#ffffff" stroke-width="10" stroke-linecap="round"><path d="M500 290 L300 210"/><path d="M500 290 L700 210"/><path d="M500 290 L330 330"/><path d="M500 290 L670 330"/></g>
+<rect x="430" y="255" width="140" height="70" rx="22" fill="#ffffff"/><rect x="470" y="318" width="60" height="26" rx="8" fill="#f2a900"/>
+<g fill="#18b4e6"><ellipse cx="300" cy="200" rx="120" ry="12"/><ellipse cx="700" cy="200" rx="120" ry="12"/><ellipse cx="330" cy="322" rx="100" ry="10"/><ellipse cx="670" cy="322" rx="100" ry="10"/></g>
+<g fill="#ffffff"><rect x="292" y="196" width="16" height="26" rx="4"/><rect x="692" y="196" width="16" height="26" rx="4"/><rect x="322" y="318" width="16" height="24" rx="4"/><rect x="662" y="318" width="16" height="24" rx="4"/></g>
+<circle cx="500" cy="290" r="14" fill="#0a1f5c"/>
+</svg>

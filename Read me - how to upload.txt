@@ -1,0 +1,55 @@
+AARTI WEBSITE - NEW DESIGN (draft of 6 December 2026)
+=====================================================
+
+Status: DRAFT. Do not upload until Ms Shinjinee Mishra and then Prof. Dvivedi have said Yes.
+
+WHAT IS IN THIS FOLDER
+  1 Analysis design note and checks.pdf   What was wrong, what is new, the checks made, and the
+                                          points to confirm before upload (section 6).
+  3 Preview - home page.jpg               How the home page looks on a computer and on a phone.
+  4 CSR brief for companies.pdf           One page to e-mail to CSR heads (also on the CSR page of the site).
+  5 Website draft - all pages for review.pdf   Every page of the new site in one PDF, for reading on a phone.
+  AARTI website - ready to upload.zip     The website and its source.
+  site (folder)                           The same website, unzipped. Double-click index.html to see it.
+
+TO LOOK AT THE WEBSITE ON YOUR COMPUTER
+  Open the folder "site" and double-click index.html. All 15 pages work from the folder.
+
+TO UPLOAD (Mr Aniket Motiwal)
+  1. Take a full backup of the present website on the server.
+  2. Upload everything inside the folder "site" to the web root, in place of the present build.
+     It is plain HTML: there is no build step, no database and no Node server.
+  3. Set the server's "page not found" page to 404.html.
+  4. Add permanent (301) redirects from the old addresses, so that Google and old links still work:
+       /About -> /about.html            /cpm -> /cpm.html
+       /Rsvc -> /rural.html             /Teams -> /about.html#board
+       /Projects -> /startups.html      /Callforbid -> /contact.html#careers
+       /Multiskilling -> /programmes.html#ev
+       /WorkWithUs -> /contact.html#careers
+       /ContactUs -> /contact.html
+       /mob, /magnetic-motor, /modular-platform -> /startups.html
+  5. In Google Search Console, submit https://aarti.iitr.ac.in/sitemap.xml and ask for the home
+     page to be indexed again.
+  6. Check the live site on a phone and on a computer, and send one enquiry from the Contact page.
+
+TO CHANGE TEXT LATER
+  Simple way: open the .html file in a text editor, change the words, save, upload that file.
+  Better way: the zip also holds the source (tpl.py, pages1.py, pages2.py, build.py). Change the
+  text there and run "python build.py"; all pages, the menu and the sitemap are rebuilt together.
+  New openings and tenders go in the "Careers and tenders" part of pages2.py (contact page).
+  New photographs go in site/assets/img: keep them under 200 KB and 1000 pixels wide.
+
+THE ENQUIRY, CSR AND BOOKING FORMS
+  The Contact and CSR pages have an enquiry form; the iFactory and CPM pages have a form to book a
+  visit or a training batch. Each form opens the visitor's own e-mail program addressed to
+  office@aarti.iitr.ac.in.
+  Nothing is stored on the website. If enquiries should be collected on the server instead,
+  change the last block of site/assets/js/site.js.
+
+RULES TO KEEP WHEN EDITING
+  - Do not add the State Emblem or any ministry or partner logo without written permission.
+  - Describe the Industry Accelerator and the Centre of Excellence as projects of IIT Roorkee.
+  - Do not present AARTI Foundation as a part of IIT Roorkee; it is a Section 8 company with its
+    own Board, established at IIT Roorkee in collaboration with ICAT.
+  - Publish only figures that a record supports. No personal telephone numbers.
+  - No photographs of school children without written consent.

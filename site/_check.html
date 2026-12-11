@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>check</title><pre id="out">RUNNING</pre>
+<script>
+var pages=['index','about','cpm','ifactory','rpto','programmes','rural','opportunities','partner','awards','contact','disclosures','csr','startups','events','404'];
+var widths=(location.search.slice(1)||'390').split(',').map(Number);
+var jobs=[];pages.forEach(function(p){widths.forEach(function(w){jobs.push([p,w]);});});
+var res=[];
+function next(){
+  if(!jobs.length){document.getElementById('out').textContent='DONE\n'+res.join('\n');return;}
+  var j=jobs.shift(),f=document.createElement('iframe');f.style.cssText='width:'+j[1]+'px;height:900px;border:0;position:absolute;left:-5000px';
+  f.onload=function(){setTimeout(function(){
+    try{var d=f.contentDocument,de=d.documentElement,over=de.scrollWidth-j[1],bad=[];
+      if(over>1){Array.prototype.forEach.call(d.body.querySelectorAll('*'),function(el){var r=el.getBoundingClientRect();
+        if(r.right>j[1]+1&&r.width>0&&bad.length<6){var c=el.closest('.mtabs,.nav');if(!c)bad.push(el.tagName.toLowerCase()+'.'+(el.className||'').toString().split(' ').join('.')+'['+Math.round(r.right)+']');}});}
+      /* small text and tap targets */
+      var tiny=0;Array.prototype.forEach.call(d.body.querySelectorAll('p,li,a,span,td,th,dt,label'),function(el){var s=parseFloat(getComputedStyle(el).fontSize);if(s<11&&el.textContent.trim()&&el.offsetParent)tiny++;});
+      if(over>1||tiny)res.push(j[0]+' @'+j[1]+' overflow='+over+' tiny='+tiny+' '+bad.join(' '));
+    }catch(e){res.push(j[0]+' @'+j[1]+' ERR '+e);}
+    f.remove();next();},120);};
+  f.src=j[0]+'.html';document.body.appendChild(f);
+}
+next();
+</script>

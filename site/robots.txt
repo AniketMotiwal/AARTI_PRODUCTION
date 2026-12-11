@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aarti.iitr.ac.in/sitemap.xml

@@ -1,5 +1,14 @@
 from tpl import *
 
+
+def slideshow(tiles, label):
+    # photographs that move on by themselves, with small photographs below to pick one
+    slides = ''.join('<div class="ifs-slide%s">%s</div>' % (' on' if i == 0 else '', img(src, alt, 880, 550, lazy=i > 0)) for i, (src, alt) in enumerate(tiles))
+    thumbs = ''.join('<button type="button" class="%s" aria-label="Show photograph %d of %d">%s</button>' % ('on' if i == 0 else '', i + 1, len(tiles), img(src, '', 880, 550)) for i, (src, alt) in enumerate(tiles))
+    return '<div class="ifs" aria-roledescription="carousel" aria-label="%s"><div class="ifs-main">%s<span class="ifs-bar"><i></i></span></div><div class="ifs-thumbs">%s</div></div>' % (label, slides, thumbs)
+
+
+
 IITR_CREDIT = ('The Industry Accelerator and the Centre of Excellence are projects of IIT Roorkee, funded by the Ministry of Heavy Industries, '
                'Government of India, under the Scheme for Enhancement of Competitiveness in the Indian Capital Goods Sector (Phase II), in collaboration with ICAT. '
                'AARTI Foundation carries out the industry-facing work of these projects under its Memorandum of Understanding with IIT Roorkee.')
@@ -147,13 +156,20 @@ body = sec(split(
     '<p>The Centre for Precision Manufacturing (CPM) at IIT Roorkee was established in collaboration with the University of Akron, USA, to carry out industrial research. Industry partners bring problem statements; IIT Roorkee faculty and researchers answer them; AARTI Foundation manages the partnership and the facility.</p>'
     '<p>iHub DivyaSampark, the Technology Innovation Hub at IIT Roorkee, is a founding member of the Centre. OMRON Automation joined as an industrial automation partner in September 2026.</p>'
     '<p>The Industrial Automation facilities of the Centre were inaugurated by the Hon\'ble Governor of Himachal Pradesh on 24 April 2026.</p>',
-    fig('cpm-floor.jpg', 'Industrial automation laboratory of the Centre for Precision Manufacturing', 'Industrial automation laboratory, Centre for Precision Manufacturing.', 1000, 600)), 'white')
+    slideshow([('cpm/cobot-cell.jpg', 'Cobot training cell with automatic tool changer'),
+               ('cpm/lean-kit-1.jpg', 'Lean automation training kit 1 with servo drives and linear axis'),
+               ('cpm/lean-kit-2.jpg', 'Lean automation training kit 2 with motors, drive and temperature control'),
+               ('cpm/io-link-kit.jpg', 'IO-Link automation training kit'),
+               ('cpm/process-kit.jpg', 'Process automation training kit with tanks and flow control valves'),
+               ('cpm/vision-kit.jpg', 'Vision automation training kit with two cameras over a conveyor'),
+               ('cpm/complex-motion-kit.jpg', 'Complex motion training kit with a three-axis gantry'),
+               ('cpm/cnc-mill.jpg', 'Desktop CNC milling machine')], 'Industrial automation laboratory of the Centre for Precision Manufacturing')), 'white')
 body += sec(head('Facilities', 'What is on the floor') + grid([
-    card('Industrial automation laboratory', 'Training and development kits for lean, complex, process, safety and vision automation, IO-Link, motion control, programmable controllers and human-machine interfaces.', 'cpm-kits.jpg', 'Automation training kits'),
-    card('Collaborative robot cell', 'A cobot cell for assembly, handling and inspection trials, used for both research and training.', 'cpm-cobot.jpg', 'Collaborative robot cell'),
-    card('Smart manufacturing', 'Three-axis CNC milling, a seven-axis portable coordinate measuring machine, and 3D printing for rapid prototyping.', 'cpm-automation.jpg', 'Automation cell'),
-    card('Process and safety automation', 'Rigs for flow, level and pressure control and for machine-safety design, used in courses for working engineers.', 'cpm-process.jpg', 'Process automation rig'),
-    card('Vision and inspection', 'Machine-vision stations for in-line inspection and traceability.', 'cpm-vision.jpg', 'Machine vision training station'),
+    card('Industrial automation laboratory', 'Training and development kits for lean, complex, process, safety and vision automation, IO-Link, motion control, programmable controllers and human-machine interfaces.', 'cpm-kits.jpg', 'Lean automation training kit at the Centre'),
+    card('Collaborative robot cell', 'A cobot cell for assembly, handling and inspection trials, used for both research and training.', 'cpm-cobot.jpg', 'Collaborative robot inside the cobot training cell'),
+    card('Smart manufacturing', 'Three-axis CNC milling, a seven-axis portable coordinate measuring machine, and 3D printing for rapid prototyping.', 'cpm-automation.jpg', 'Desktop CNC milling machine'),
+    card('Process and safety automation', 'Rigs for flow, level and pressure control and for machine-safety design, used in courses for working engineers.', 'cpm-process.jpg', 'Process automation training kit'),
+    card('Vision and inspection', 'Machine-vision stations for in-line inspection and traceability.', 'cpm-vision.jpg', 'Vision automation training kit'),
     card('iFactory model line', 'A complete Industry 4.0 assembly line from planning to quality check, part of the national C4i4 network.', 'ifactory-quality.jpg', 'Quality check station on the iFactory line', 'ifactory.html', 'About the iFactory')]))
 body += sec(split(
     head('For industry', 'Four ways to use the Centre') + tick([
@@ -228,18 +244,14 @@ IF_ACT = sec(head('Monthly reports', 'What happened at the iFactory', 'Select a 
                 tabs, ''.join(month_panel(m, i == 0) for i, m in enumerate(IF_MONTHS))), '', 'activities')
 
 def collage():
-    # iFactory photographs: a slideshow that moves on by itself, with small photographs below to pick one
-    tiles = [('ifactory/tata-cobot-line.jpg', 'Tata Steel team at the collaborative robot on the iFactory line'),
+    return slideshow([('ifactory/tata-cobot-line.jpg', 'Tata Steel team at the collaborative robot on the iFactory line'),
              ('ifactory/tata-dashboard.jpg', 'Live production dashboards explained to the Tata Steel team'),
              ('ifactory/tata-line-talk.jpg', 'Assembly station of the iFactory line with its parts bins'),
              ('ifactory/tata-line-view.jpg', 'The iFactory production line, from production area to quality check'),
              ('ifactory/tata-amr.jpg', 'Demonstration of the autonomous mobile robot at the iFactory'),
              ('ifactory/tata-group.jpg', 'Tata Steel team with the AARTI team at the iFactory'),
              ('ifactory-students.jpg', 'Students working on the assembly line of the iFactory'),
-             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station')]
-    slides = ''.join('<div class="ifs-slide%s">%s</div>' % (' on' if i == 0 else '', img(src, alt, 880, 550, lazy=i > 0)) for i, (src, alt) in enumerate(tiles))
-    thumbs = ''.join('<button type="button" class="%s" aria-label="Show photograph %d of %d">%s</button>' % ('on' if i == 0 else '', i + 1, len(tiles), img(src, '', 880, 550)) for i, (src, alt) in enumerate(tiles))
-    return '<div class="ifs" aria-roledescription="carousel" aria-label="Photographs of the iFactory"><div class="ifs-main">%s<span class="ifs-bar"><i></i></span></div><div class="ifs-thumbs">%s</div></div>' % (slides, thumbs)
+             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station')], 'Photographs of the iFactory')
 
 body = sec(split(
     head('The iFactory', 'Learn Industry 4.0 on a factory that runs') +

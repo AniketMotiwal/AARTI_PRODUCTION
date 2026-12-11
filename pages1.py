@@ -13,7 +13,7 @@ body = '''
 <p class="lead">AARTI Foundation is the industry accelerator at IIT Roorkee. We help start-ups and manufacturers take technology from the laboratory to the shop floor, and we train the people who will run it.</p>
 <div class="btns"><a class="btn" href="partner.html">Work with us</a><a class="btn alt" href="opportunities.html">See opportunities</a></div>
 </div>
-<figure>%s<figcaption>Industry visitors at the iFactory, the Industry 4.0 experience centre at IIT Roorkee.</figcaption></figure>
+<figure>%s<figcaption>Tata Steel team at the collaborative robot in the iFactory, IIT Roorkee, November 2026.</figcaption></figure>
 </div>
 <div class="wrap statwrap"><div class="stats">
 <div><b>180+</b><span>industries and start-ups in our first three Business Accelerator cohorts</span></div>
@@ -22,7 +22,7 @@ body = '''
 <div><b>3</b><span>Integrated Smart Village Centres set up in Uttarakhand</span></div>
 </div></div>
 </section>
-''' % img('hero.jpg', 'Visitors from industry watching a collaborative robot at the quality-check station of the iFactory', 1600, 900, lazy=False)
+''' % img('hero-tata.jpg', 'Tata Steel team watching a demonstration of the collaborative robot on the iFactory line', 1137, 853, lazy=False)
 
 body += sec(split(
     head('Who we are', 'A not-for-profit company built to connect IIT Roorkee\'s research with Indian industry') +
@@ -229,12 +229,14 @@ IF_ACT = sec(head('Monthly reports', 'What happened at the iFactory', 'Select a 
 
 def collage():
     # iFactory photographs: a slideshow that moves on by itself, with small photographs below to pick one
-    tiles = [('ifactory/nov-tata-steel-3.jpg', 'Tata Steel team at the collaborative robot on the iFactory line'),
+    tiles = [('ifactory/tata-cobot-line.jpg', 'Tata Steel team at the collaborative robot on the iFactory line'),
+             ('ifactory/tata-dashboard.jpg', 'Live production dashboards explained to the Tata Steel team'),
+             ('ifactory/tata-line-talk.jpg', 'Assembly station of the iFactory line with its parts bins'),
+             ('ifactory/tata-line-view.jpg', 'The iFactory production line, from production area to quality check'),
+             ('ifactory/tata-amr.jpg', 'Demonstration of the autonomous mobile robot at the iFactory'),
+             ('ifactory/tata-group.jpg', 'Tata Steel team with the AARTI team at the iFactory'),
              ('ifactory-students.jpg', 'Students working on the assembly line of the iFactory'),
-             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station'),
-             ('ifactory/dec-shivalik-1.jpg', 'A large student group at the iFactory'),
-             ('ifactory-quality.jpg', 'Visitors at the quality check station of the iFactory'),
-             ('ifactory/oct-iitr-training-3.jpg', 'Students assembling a product on the iFactory line')]
+             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station')]
     slides = ''.join('<div class="ifs-slide%s">%s</div>' % (' on' if i == 0 else '', img(src, alt, 880, 550, lazy=i > 0)) for i, (src, alt) in enumerate(tiles))
     thumbs = ''.join('<button type="button" class="%s" aria-label="Show photograph %d of %d">%s</button>' % ('on' if i == 0 else '', i + 1, len(tiles), img(src, '', 880, 550)) for i, (src, alt) in enumerate(tiles))
     return '<div class="ifs" aria-roledescription="carousel" aria-label="Photographs of the iFactory"><div class="ifs-main">%s<span class="ifs-bar"><i></i></span></div><div class="ifs-thumbs">%s</div></div>' % (slides, thumbs)

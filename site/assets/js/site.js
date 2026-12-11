@@ -277,3 +277,26 @@
   }
   requestAnimationFrame(tick);
 })();
+
+/* Up and down buttons: the up button appears once the page has been scrolled, the down button moves one screen down until the end. */
+(function () {
+  var box = document.createElement('div'); box.className = 'fx-nav';
+  var arrow = function (d) { return '<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+  box.innerHTML = '<button type="button" class="up hide" aria-label="Scroll to the top">' +
+    '<svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="27"/></svg>' + arrow('M12 19V5M5 12l7-7 7 7') + '</button>' +
+    '<button type="button" class="down" aria-label="Scroll down">' + arrow('M12 5v14M5 12l7 7 7-7') + '</button>';
+  document.body.appendChild(box);
+  var up = box.querySelector('.up'), down = box.querySelector('.down'), ring = box.querySelector('circle');
+  var smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'smooth' : 'auto';
+  up.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: smooth }); });
+  down.addEventListener('click', function () { window.scrollBy({ top: Math.round(innerHeight * 0.8), behavior: smooth }); });
+  function update() {
+    var m = document.documentElement.scrollHeight - innerHeight, p = m > 0 ? scrollY / m : 0;
+    up.classList.toggle('hide', scrollY < 300);
+    down.classList.toggle('hide', scrollY >= m - 40);
+    ring.style.strokeDashoffset = 170 * (1 - p);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();

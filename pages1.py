@@ -226,13 +226,23 @@ tabs = ''.join('<a role="tab" id="mt-%s" href="#mp-%s" aria-controls="mp-%s" ari
 IF_ACT = sec(head('Monthly reports', 'What happened at the iFactory', 'Select a month to see every training session and visit, with names, dates and photographs.') +
             '<div class="months"><div class="mtabs" role="tablist" aria-label="Month">%s</div>%s</div>' % (
                 tabs, ''.join(month_panel(m, i == 0) for i, m in enumerate(IF_MONTHS))), '', 'activities')
+
+def collage():
+    # iFactory photo collage: one large photograph and three small ones, with a live badge
+    tiles = [('ifactory/nov-tata-steel-3.jpg', 'Tata Steel team at the collaborative robot on the iFactory line', 'Tata Steel at the iFactory, November 2026'),
+             ('ifactory-students.jpg', 'Students working on the assembly line of the iFactory', 'Students on the line'),
+             ('ifactory/oct-beg-training-1.jpg', 'Army engineers training at the iFactory quality station', 'Army engineers in training'),
+             ('ifactory/dec-shivalik-1.jpg', 'A large student group at the iFactory', 'A college visit')]
+    t = ''.join('<figure class="tile%s">%s<figcaption>%s</figcaption></figure>' % (' big' if i == 0 else '', img(src, alt, 880, 550), cap) for i, (src, alt, cap) in enumerate(tiles))
+    return '<div class="collage"><span class="live"><i></i>Live Industry 4.0 line</span>%s<div class="badge10"><b>1 of 10</b><span>iFactory centres in India</span></div></div>' % t
+
 body = sec(split(
     head('The iFactory', 'Learn Industry 4.0 on a factory that runs') +
     '<p>The iFactory at IIT Roorkee is one of ten Industry 4.0 experience centres in the iFactory Network of the Centre for Industry 4.0 (C4i4) Lab, Pune. The network is an initiative of the Ministry of Heavy Industries, Government of India, under SAMARTH Udyog Bharat 4.0, and its purpose is to speed up the adoption of Industry 4.0 by Indian manufacturers.</p>'
     '<p>Our centre was set up with the Samarth Udyog Technology Forum (C4i4) and grant support from the Ministry of Heavy Industries. It is a complete model line: orders are planned, parts are picked, a product is assembled, tested and shipped, and every step is connected and measured.</p>' +
     chips(['Kashmir', 'Ludhiana', '<b>Roorkee</b>', 'Delhi', 'Ahmedabad', 'Indore', 'Jamshedpur', 'Pune', 'Visakhapatnam', 'Tiruchirappalli']) +
     '<div class="btns"><a class="btn" href="#activities">See monthly activity reports</a></div>',
-    fig('ifactory-visit.jpg', 'Industry visitors on the iFactory assembly line', 'An industry team on the iFactory line, October 2026.')), 'white')
+    collage()), 'white')
 body += IF_ACT
 body += sec(head('What you will see', 'Four stations, one connected line') + grid([
     flat('Production planning', 'Orders, schedules and material requirements flow digitally to the line.'),

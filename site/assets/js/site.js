@@ -103,37 +103,48 @@
     els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { el.classList.add('on'); } });
   }, 30); });
 
-  /* smooth scrolling with momentum, for mouse wheels on computers only */
-  var fine = matchMedia('(pointer: fine)').matches, target = scrollY, cur = scrollY, running = false;
-  function maxY() { return document.documentElement.scrollHeight - innerHeight; }
+  /* smooth scrolling with momentum, for mouse wheels only; touchpads and touch screens keep the browser's own scrolling.
+     Each step must use behavior 'instant': the stylesheet has scroll-behavior:smooth, and a plain scrollTo on every frame
+     would restart the browser's own animation each time, so the page would stick and then jump. */
+  var target = 0, cur = 0, running = false, lastT = 0, lastWheel = -1e9, glide = false;
+  function maxY() { return root.scrollHeight - innerHeight; }
   function scrollable(el) {
     for (; el && el !== document.body && el !== root; el = el.parentElement) {
-      var s = getComputedStyle(el);
-      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight) { return true; }
+      if (el.scrollHeight > el.clientHeight && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) { return true; }
     }
     return false;
   }
-  function step() {
-    cur += (target - cur) * 0.085;
+  function step(ts) {
+    if (!running) { return; }
+    var dt = lastT ? Math.min(50, ts - lastT) : 16; lastT = ts;
+    cur += (target - cur) * (1 - Math.exp(-dt / 130));   /* same speed on 60 Hz and 144 Hz screens */
     if (Math.abs(target - cur) < 0.5) { cur = target; running = false; }
-    window.scrollTo(0, cur);
+    window.scrollTo({ top: cur, behavior: 'instant' });
     if (running) { requestAnimationFrame(step); }
   }
-  if (fine) {
+  if (matchMedia('(pointer: fine)').matches) {
     window.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || scrollable(e.target)) { return; }
+      if (e.ctrlKey || e.shiftKey || !e.cancelable || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) { return; }
+      /* decided once at the start of each gesture: a wheel notch is a big step, a touchpad starts with small ones */
+      if (e.timeStamp - lastWheel > 200) { glide = (e.deltaMode !== 0 || Math.abs(e.deltaY) >= 50) && !scrollable(e.target); }
+      lastWheel = e.timeStamp;
+      if (!glide) { running = false; return; }
       e.preventDefault();
       if (!running) { target = cur = scrollY; }
       var d = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
       target = Math.max(0, Math.min(maxY(), target + d));
-      if (!running) { running = true; requestAnimationFrame(step); }
+      if (!running) { running = true; lastT = 0; requestAnimationFrame(step); }
     }, { passive: false });
-    /* keys, scrollbar dragging and anchor links use the browser's own scrolling; keep in step with it */
-    ['keydown', 'mousedown', 'touchstart'].forEach(function (t) { window.addEventListener(t, function () { running = false; target = cur = scrollY; }, { passive: true }); });
+    /* keys, scrollbar dragging and links use the browser's own scrolling, so stop the glide */
+    ['keydown', 'mousedown', 'touchstart'].forEach(function (t) { window.addEventListener(t, function () { running = false; }, { passive: true }); });
+  }
+  var queued = false;
+  function progress() {
+    queued = false;
+    var m = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')';
   }
   window.addEventListener('scroll', function () {
-    if (!running) { target = cur = scrollY; }
-    var m = maxY(); bar.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')';
+    if (!queued) { queued = true; requestAnimationFrame(progress); }
   }, { passive: true });
 
   /* floating particles in the page head: short dashes in the logo colours that drift upwards and move away from the pointer */
@@ -296,7 +307,10 @@
     down.classList.toggle('hide', scrollY >= m - 40);
     ring.style.strokeDashoffset = 170 * (1 - p);
   }
-  window.addEventListener('scroll', update, { passive: true });
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); }
+  }, { passive: true });
   window.addEventListener('resize', update);
   update();
 })();

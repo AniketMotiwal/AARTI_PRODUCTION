@@ -38,26 +38,50 @@ def conference_highlights():
     ]
     slides.extend(panel)
     closing_day = {'0656'} | {slide[0] for slide in panel}
+    tttms = [
+        ('01', 'Emerging thermal technologies', '9th SAENIS TTTMS Conference',
+         'Engineers and researchers met for three days at IIT Roorkee.', 'Conference guests on stage at the opening ceremony'),
+        ('02', 'Welcoming the guests', 'Inaugural ceremony',
+         'Organisers welcomed speakers from industry, academia and national organisations.', 'A guest receiving a commemorative plaque'),
+        ('03', 'Prof. K. K. Pant', 'Director, IIT Roorkee',
+         'The inaugural address explored the conference theme of emerging thermal technologies.', 'Speaker at the lectern during the opening session'),
+        ('04', 'Industry and academia', 'Inaugural session',
+         'The opening session brought together representatives from industry and academia.', 'Conference speakers seated on the dais'),
+        ('05', 'Technology on display', 'Engineering demonstration',
+         'Delegates examined the equipment and discussed its operation with exhibitors.', 'Visitors examining an engineering exhibit'),
+        ('06', 'Conversations on campus', 'Delegate interaction',
+         'Conference participants exchanged ideas between technical sessions.', 'Delegates in conversation outdoors at IIT Roorkee'),
+        ('08', 'The TTTMS community', 'Conference gathering',
+         'Researchers, engineers and students gathered at the MIED auditorium.', 'Conference participants posing for a group photograph'),
+        ('07', 'Closing ceremony', 'Award presentation',
+         'The three-day conference concluded with presentations and closing remarks.', 'A plaque presented on stage at the closing ceremony'),
+    ]
     frames = []
-    for i, (photo, title, role, caption, alt) in enumerate(slides):
-        date = '26' if photo in closing_day else '24'
+    highlights = [('TTTMS 2026', 'tttms2026', slide) for slide in tttms]
+    highlights.extend(('Vision 2047', 'vision2047', slide) for slide in slides)
+    for i, (event, folder, (photo, title, role, caption, alt)) in enumerate(highlights):
+        if folder == 'tttms2026':
+            date = '<time datetime="2026-12-03">3</time>–<time datetime="2026-12-05">5 December 2026</time>'
+        else:
+            day = '26' if photo in closing_day else '24'
+            date = f'<time datetime="2026-04-{day}">{day} April 2026</time>'
         frames.append(f"""
-        <div class="vision-slide" role="group" aria-label="{i+1} of {len(slides)}"{' hidden' if i else ''}>
-          {img('vision2047/'+photo+'.webp', alt, 1800, 1200, lazy=i>0)}
+        <div class="vision-slide" role="group" aria-label="{i+1} of {len(highlights)}"{' hidden' if i else ''}>
+          {img(folder+'/'+photo+'.webp', alt, 1800, 1200, lazy=i>0)}
           <div class="vision-copy">
-            <div class="vision-label">Vision 2047 <span>IIT Roorkee</span></div>
+            <div class="vision-label">{event} <span>IIT Roorkee</span></div>
             <h2>{e(title)}</h2>
             <strong>{e(role)}</strong>
             <p>{e(caption)}</p>
-            <time datetime="2026-04-{date}">{date} April 2026</time>
+            {date}
           </div>
         </div>""")
     return f"""
-    <section class="vision" aria-label="Vision 2047 conference highlights" aria-roledescription="carousel">
+    <section class="vision" aria-label="IIT Roorkee conference highlights" aria-roledescription="carousel">
       <div class="vision-frames">{''.join(frames)}</div>
       <div class="vision-nav" hidden>
         <button aria-label="Previous slide">←</button>
-        <span>01</span><progress value="1" max="{len(slides)}"></progress>{len(slides):02}
+        <span>01</span><progress value="1" max="{len(highlights)}"></progress>{len(highlights):02}
         <button aria-label="Next slide">→</button>
         <button aria-label="Pause slideshow">Ⅱ</button>
       </div>

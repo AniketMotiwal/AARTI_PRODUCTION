@@ -351,3 +351,5 @@ figure img[src*="award-rutage-2024.png"]{width:104.77%;max-width:none;height:aut
 }
 @media(max-width:380px){.vision-copy{min-height:376px}}
 .vision-slide img[src*="vision2047/0656.webp"]{object-position:65% top}
+/* Keep everyone in the wide TTTMS photographs in frame. */
+.vision-slide img[src*="tttms2026/"]{object-fit:contain;mask-image:none;background:#100936}

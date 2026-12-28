@@ -172,7 +172,10 @@ body += sec(split(
     '<h3>Research in progress and completed</h3>' + tick([
         'Hydrogen reduction of mill scale: making green iron from steel-plant waste (with Hella India Lighting)',
         'A microcontroller-governed LED driver with a global shutdown feature for automobiles; patent application filed (with Hella India Lighting)',
-        'An IoT-enabled smoke and carbon monoxide detector (with Notofire)']), top=True), 'navy')
+        'An IoT-enabled smoke and carbon monoxide detector (with Notofire)']) +
+    '<h3 id="experts" style="margin-top:28px;scroll-margin-top:100px">Experts and collaborators</h3>'
+    '<p>Prof. Akshay Dvivedi, AARTI’s Managing Director, and Prof. Kamal Kishore Pant, Director of IIT Roorkee, work together on AARTI’s Centre of Excellence and Industry Accelerator projects.</p>'
+    '<p>IIT Roorkee collaborates with the University of Akron, USA, on the Centre for Precision Manufacturing. The Ministry of Heavy Industries, the International Centre for Automotive Technology (ICAT) and Sushma Industries support AARTI’s Centre of Excellence.</p>', top=True), 'navy')
 body += sec(split(fig('cpm-visit.jpg', 'Visiting faculty at a lean automation training kit', 'Lean automation scaling, August 2026.'),
                   head('For students and faculty', 'A laboratory that teaches') +
                   '<p>Students and staff of the electronics, electrical, mechanical and design departments of IIT Roorkee train at the Centre, along with scientists from DRDO and engineers from industry. Courses at the Institute use the iFactory for experiential learning in product design and design for assembly.</p>'

@@ -301,3 +301,5 @@ main .eyebrow,main .btn,main nav p,main nav li{text-align:left;-webkit-hyphens:m
 figure img[src*="award-stem-2025.png"]{width:100.836%;max-width:none;height:auto;transform:translateY(-11.49%)}
 #board .member img{background:#fff;filter:contrast(106%)}
 #board .member img[src*="gopal-kumar-rastogi.png"]{transform:scale(1.03);transform-origin:center top;clip-path:inset(0 0 2.92%)}
+#board .member img[src*="praveen-kumar-white.png"]{filter:saturate(62%) hue-rotate(12deg) brightness(108%)}
+figure img[src*="award-rutage-2024.png"]{width:104.77%;max-width:none;height:auto;transform:translateY(-1.6%)}

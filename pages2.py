@@ -162,7 +162,9 @@ body = sec('<p class="eyebrow">Awards</p><h2>Recognition</h2>' +
            img('award-stem-2025.png', 'Award recipients on stage at the CII Global Summit in New Delhi', 603, 435) +
            '</div><figcaption class="cap">CII Awards for Excellence in Women in STEM, New Delhi, 17 December 2025.</figcaption></figure>' +
            award('2024', 'First prize, RuTAGe Smart Village Centre framework', 'Social Stock Exchange event of the National Stock Exchange, Varanasi, 31 August 2024.') +
-           '<div style="max-width:820px;margin:4px 0 34px">' + fig('award-rutage-2024.png', 'The RuTAGe Smart Village Centre team receiving first prize on stage', 'First prize for the RuTAGe Smart Village Centre framework at the NSE Social Stock Exchange event in Varanasi, 31 August 2024.', 901, 624) + '</div>' +
+           '<figure style="max-width:820px;margin:4px 0 34px"><div style="aspect-ratio:860/580;overflow:hidden;border-radius:var(--radius)">' +
+           img('award-rutage-2024.png', 'The RuTAGe Smart Village Centre team receiving first prize on stage', 901, 624) +
+           '</div><figcaption class="cap">First prize for the RuTAGe Smart Village Centre framework at the NSE Social Stock Exchange event in Varanasi, 31 August 2024.</figcaption></figure>' +
            '<div class="split" style="margin-top:40px"><blockquote>When industry and academia work as true partners, ideas become technologies, technologies become enterprises, and enterprises create national value.<footer>Prof. K. K. Pant, Director, IIT Roorkee</footer></blockquote>'
            '<blockquote>Strong industry-academia partnerships are the foundation of a self-reliant, innovation-led India. AARTI gives startups, industry and our researchers a common platform to co-create solutions, and this award motivates us to build deeper and more lasting collaborations.<footer>Prof. Vivek Kumar Malik, Dean, Sponsored Research and Industrial Consultancy, IIT Roorkee</footer></blockquote></div>', 'navy')
 body += sec(split(head('Milestones', 'The story so far') + '<ul class="tl">' + ''.join('<li><time>%s</time><b>%s</b> %s</li>' % x for x in [
@@ -181,7 +183,12 @@ body += sec(split(head('Milestones', 'The story so far') + '<ul class="tl">' + '
         'IIT Roorkee, February 2026: trainees from rural Uttarakhand trained in 3D printing and EV technology at the EV Innovation Lab',
         'SETU Aayog, December 2025: partnership of SETU Aayog, IIT Roorkee and Rallis India with AARTI Foundation',
         'BW Education, March 2025: "Tech for Transformation" EV training facility launched']) +
-    fig('visit-group.jpg', 'A visiting industry team with the AARTI team at the iFactory', 'A visiting team from industry with the AARTI team, November 2026.', 1200, 675), top=True), 'white')
+    '<article id="harit-khulgad" style="margin-top:26px;scroll-margin-top:100px">' +
+    fig('harit-khulgad-eduadvice.jpg', 'Participants gathered under a patterned canopy in Khunt, Almora', 'Harit Khulgad, Khunt village, Almora. Photo courtesy of EduAdvice.', 943, 530) +
+    '<h3 style="margin:18px 0 8px">Harit Khulgad celebrates women farmers in Almora</h3>'
+    '<p>In Khunt village, farmers grow turmeric and ginger alongside mulberry to protect the soil and earn income from several crops. IIT Roorkee leads this work through the RuTAG Smart Village Centre in partnership with AARTI Foundation, SETU Aayog, Nehir Himalayan Sansthan and local residents.</p>'
+    '<p>At the Harit Khulgad Nari Shakti Utsav on 17 January 2026, women shared how farming had helped them earn an income and speak up in village meetings.</p>'
+    '<a href="https://eduadvice.in/educational-news-details/multistakeholders-effort/9480">Read the EduAdvice report, 22 January 2026</a></article>', top=True), 'white')
 page('awards.html', 'Awards and news', 'Awards and news of AARTI Foundation: Grand Jury Winner at the CII Industry Academia Partnership Awards 2026, CII Women in STEM Special Recognition 2025, milestones and media coverage.', body,
      h1='Awards and news', lead='Recognition from the Confederation of Indian Industry in 2025 and 2026, and the milestones behind it.', eyebrow='Recognition')
 

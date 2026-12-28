@@ -122,7 +122,7 @@ body += sec(head('Governance', 'Board of Directors', 'The Board provides strateg
             M('Mr Saurabh Dalela', 'Director', 'Director, ICAT', 'saurabh-dalela-white.png') +
             M('Mr Madhusudan Joshi', 'Director', 'ICAT', 'madhusudan-joshi-white.png') +
             M('Mr Gopal Kumar Rastogi', 'Director', 'Finance Officer, IIT Roorkee', 'gopal-kumar-rastogi.png') +
-            M('Prof. Praveen Kumar', 'Ex-officio', 'Deputy Director, IIT Roorkee', 'praveen-kumar.png') +
+            M('Prof. Praveen Kumar', 'Ex-officio', 'Deputy Director, IIT Roorkee', 'praveen-kumar-white.png') +
             M('Prof. Vivek Kumar Malik', 'Ex-officio', 'Dean, Sponsored Research and Industrial Consultancy, IIT Roorkee', 'vivek-kumar-malik-white.png') +
             '</div>', 'white', 'board')
 

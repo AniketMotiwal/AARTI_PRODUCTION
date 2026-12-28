@@ -299,4 +299,5 @@ main .eyebrow,main .btn,main nav p,main nav li{text-align:left;-webkit-hyphens:m
 .card > img[src*="vision2047-felicitation.jpg"]{object-position:center top;transform-origin:96% 6%;transform:scale(1.21);clip-path:inset(1.05% .7% 16.32% 16.67%)}
 .card > img[src*="tttms-2026.jpeg"]{object-position:left center;transform:none}
 figure img[src*="award-stem-2025.png"]{width:100.836%;max-width:none;height:auto;transform:translateY(-11.49%)}
-.member img[src*="gopal-kumar-rastogi.png"]{transform:scale(1.03);transform-origin:center top}
+#board .member img{background:#fff;filter:contrast(106%)}
+#board .member img[src*="gopal-kumar-rastogi.png"]{transform:scale(1.03);transform-origin:center top;clip-path:inset(0 0 2.92%)}

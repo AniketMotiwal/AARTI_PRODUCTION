@@ -3,12 +3,12 @@ from tpl import *
 # ---------------------------------------------------------------- CSR
 C = lambda t, x, s: card(t, x, tag='Schedule VII ' + s)
 body = sec(split(
-    head('Why AARTI', 'A CSR partner with an IIT behind every programme') + tick([
-        '<b>Registered to undertake CSR.</b> Form CSR-1 registration number CSR00079260, as a company under Section 8 of the Companies Act, 2013.',
-        '<b>Delivered at IIT Roorkee.</b> Programmes run in the Institute\'s laboratories with its faculty, on industrial equipment.',
-        '<b>Strong governance.</b> A Board chaired by the Director of IIT Roorkee, with ICAT represented, and accounts audited every year.',
-        '<b>Recognised by industry.</b> CII Grand Jury Winner 2026 and CII Women in STEM Special Recognition 2025.',
-        '<b>Every rupee traceable.</b> Each grant has its own project code, utilisation certificate and completion report.']),
+    head('Why AARTI', 'A CSR partner with an IIT behind every programme') + (
+        '<p>AARTI Foundation is a Section 8 company under the Companies Act, 2013, registered to undertake CSR activities under Form CSR-1 (CSR00079260). '
+        'IIT Roorkee faculty lead programmes in the Institute’s laboratories using industrial equipment. '
+        'The Director of IIT Roorkee chairs the Board, which includes an ICAT representative. '
+        'AARTI’s accounts are audited annually. The Foundation tracks each grant through a dedicated project code, a utilisation certificate and a completion report. '
+        'The Foundation received the CII Women in STEM Special Recognition in 2025 and was named a CII Grand Jury Winner in 2026.</p>'),
     fig('isvc-women.jpg', 'Women of a self-help group at a Smart Village Centre funded through CSR', 'Members of a women\'s group at an Integrated Smart Village Centre, set up with CSR support from Rallis India Limited.')), 'white')
 body += sec(head('Programmes you can fund', 'Eight ways to turn a CSR budget into skills and livelihoods', 'Each programme can start with a single batch or a single centre and grow with your commitment. We prepare the budget to the size you choose.') + grid([
     C('Women in STEM skilling', 'Sponsor batches of young women in industrial automation, Industry 4.0 and EV technology, trained on real equipment at IIT Roorkee.', '(ii) and (iii)'),

@@ -24,7 +24,7 @@ KEYS = {'index.html': 'start-up accelerator Roorkee, Industry 4.0, smart manufac
         'ifactory.html': 'iFactory IIT Roorkee, Industry 4.0 experience centre, C4i4, Industry 4.0 training, factory visit, smart factory, Ministry of Heavy Industries',
         'rpto.html': 'drone pilot training, RPTO, DGCA-authorised remote pilot training, Remote Pilot Certificate, medium-class drone, Greater Noida',
         'programmes.html': 'Industry 4.0 training, industrial automation course, EV Innovation Lab, electric vehicle skills, drone courses, Women in STEM, Business Accelerator',
-        'startups.html': 'start-ups IIT Roorkee, start-up acceleration, technology transfer, Yali Mobility, Creatara Mobility, Bodycast Innovators, Maestrotech Systems',
+        'startups.html': 'start-ups IIT Roorkee, start-up acceleration, technology transfer, Yali Mobility, Creatara Mobility, IINDEPRO Dynamics, Maestrotech Systems',
         'rural.html': 'rural innovation, Smart Village Centre, Uttarakhand, women-led rural enterprise, rural skilling',
         'opportunities.html': 'opportunities for students, internships and projects, start-up facilities, industry R&D, training at IIT Roorkee',
         'events.html': 'capacity-building programmes, conferences, workshops, Women in STEM workshop, Industry 4.0 workshop, IIT Roorkee events',
@@ -43,7 +43,7 @@ DESC = {'index.html': 'AARTI Foundation, the industry accelerator at IIT Roorkee
         'opportunities.html': 'Opportunities at AARTI Foundation, IIT Roorkee: training and projects for students, facilities and pilots for start-ups, R&D and CSR for industry.',
         'programmes.html': 'AARTI Foundation programmes: Business Accelerator cohorts, Industry 4.0 and automation training, EV Innovation Lab, drone courses, Women in STEM.',
         'rpto.html': 'AARTI Foundation RPTO: DGCA-authorised Remote Pilot Training Organisation for medium-class drones, at IIT Roorkee Greater Noida Extension Centre.',
-        'startups.html': 'Start-ups supported by AARTI Foundation at IIT Roorkee: Yali Mobility, Creatara Mobility, Bodycast Innovators, Maestrotech Systems and more.'}
+        'startups.html': 'Start-ups supported by AARTI Foundation at IIT Roorkee: Yali Mobility, Creatara Mobility, IINDEPRO Dynamics, Maestrotech Systems and more.'}
 
 ORG = {"@context": "https://schema.org", "@type": "NGO", "name": "AARTI Foundation",
        "alternateName": "AARTI (Automotive and Allied Research and Technology Innovations) Foundation",
@@ -124,7 +124,7 @@ def booking(facility):
             '<button class="btn" type="submit">Open e-mail to send</button><p class="small" style="margin:0">This form opens your e-mail program with the details filled in. Nothing is stored on this website.</p></form>') % (MAIL, fo)
     left = (head('Book', 'Book a visit or a training batch') +
             '<p>Tell us who is coming, what you would like to do and when. We reply by e-mail, usually within two working days.</p>' +
-            tick(['Visits and training run on working days', 'Batches of 15 to 18 work best on the iFactory line',
+            tick(['Visits and training run on working days', 'Batches of 20 work best on the iFactory line',
                   'A booking is confirmed only when you receive our e-mail', 'For a customised programme we will first call to understand your need']))
     return sec(split(left, form, top=True), 'white', 'book')
 

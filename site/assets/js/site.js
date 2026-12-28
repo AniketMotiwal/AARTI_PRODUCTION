@@ -314,3 +314,8 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+const bookingFacility = document.querySelector('#book select[name="facility"]');
+if (bookingFacility && new URLSearchParams(location.search).get('facility') === 'CPM') {
+  bookingFacility.value = 'Centre for Precision Manufacturing';
+}

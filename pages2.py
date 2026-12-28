@@ -1,5 +1,5 @@
 from tpl import *
-from pages1 import IITR_CREDIT
+from pages1 import IITR_CREDIT, slideshow
 
 # ---------------------------------------------------------------- RPTO
 body = sec(split(
@@ -29,23 +29,23 @@ page('rpto.html', 'Drone Remote Pilot Training Organisation (RPTO)', 'AARTI Foun
 # ---------------------------------------------------------------- PROGRAMMES
 body = sec(split(
     head('Business Accelerator and Leadership Programme', 'A week that changes how a factory is run') +
-    '<p>Residential cohorts for owners and senior managers of manufacturing MSMEs and for start-up founders. Sessions are led by IIT Roorkee faculty, ICAT specialists and practising industry leaders, and cover lean operations, quality, digital manufacturing, finance, leadership and access to government schemes.</p>' +
+    '<p>Residential cohorts for owners and senior managers of manufacturing MSMEs and for start-up founders. Experts from IITR and ICAT, along with practising industry leaders, lead sessions on lean operations, quality, digital manufacturing, finance, leadership and access to government schemes.</p>' +
     tick(['Four cohorts completed; the first three reached more than 180 industries and start-ups', 'The fourth cohort was held with ICAT from 28 September to 1 October 2026',
           'Seats are added in each cohort for young start-ups and students', 'The fifth cohort is planned for December 2026']) +
     '<div class="btns"><a class="btn" href="contact.html">Nominate participants for the next cohort</a></div>',
-    fig('bac-talk.jpg', 'A speaker addressing participants of the Business Accelerator cohort', 'Session during the fourth cohort, September 2026.') + '<div class="btns"><a class="btn alt" href="events.html">All programmes, conferences and workshops, with photographs</a></div>'), 'white', 'bac')
+    fig('bac-talk-wide.png', 'A speaker addressing participants of the Business Accelerator cohort', 'Session during the fourth cohort, September 2026.') + '<div class="btns"><a class="btn alt" href="events.html">All programmes, conferences and workshops, with photographs</a></div>'), 'white', 'bac')
 body += sec(credit('The Business Accelerator cohorts are conducted under the Industry Accelerator project of IIT Roorkee, funded by the Ministry of Heavy Industries, Government of India, in collaboration with ICAT. The project\'s mandate is to train 300 industries.'), 'tight')
 body += sec(head('Skilling', 'Training that ends with a skill you can use', 'Our standard operating procedure for capacity building commits us to equal access, safe learning environments and measured outcomes.') + grid([
     card('Industry 4.0 and smart manufacturing', 'From a three-hour introduction to multi-day programmes on the iFactory line.', 'ifactory-demo.jpg', 'Industry team watching a demonstration at the iFactory', 'ifactory.html', 'iFactory training'),
     card('Industrial automation', 'Controllers, motion, vision, safety and robotics on industrial training kits at the Centre for Precision Manufacturing.', 'cpm-safety.jpg', 'Safety automation training kit', 'cpm.html', 'CPM courses'),
-    card('Drone technology', 'DGCA remote pilot training and hands-on workshops for colleges.', 'rpto.svg', 'Illustration of a quadcopter drone', 'rpto.html', 'Drone RPTO')]), '', 'skilling')
+    card('Drone technology', 'DGCA remote pilot training and hands-on workshops for colleges.', 'rpto-drone.png', 'Quadcopter drone with illuminated arms', 'rpto.html', 'Drone RPTO')]), '', 'skilling')
 body += sec(split(
     head('EV Innovation Lab', 'Electric vehicle skills for students and rural youth') +
     '<p>The EV Innovation Lab at IIT Roorkee, supported by ICICI Foundation, trains participants to build, test and service electric-vehicle systems: battery packs, motors, controllers and charging.</p>' +
     tick(['EV training facility launched in March 2025 under "Tech for Transformation"', 'A two-day capacity-building course on EV batteries drew 116 participants', 'Trainees from rural Uttarakhand have been trained in EV technology and 3D printing']),
     head('Courses with partners', 'Certificates that carry the IIT Roorkee name') +
-    '<p>Short courses in drone technology and electric vehicles are run with the Continuing Education Centre of IIT Roorkee and with JBIT Dehradun under signed agreements.</p>'
-    '<p>We also provide the organising team for conferences at IIT Roorkee, among them the International Conference on Transforming Waste Management (March 2026) and the International Conference on Vision 2047 (April 2026).</p>', top=True), 'white', 'ev')
+    '<p>Short courses in drone technology and electric vehicles are run with the Continuing Education Centre of IIT Roorkee.</p>'
+    '<p>At IIT Roorkee, we also support the International Conference on Transforming Waste Management (March 2026) and the International Conference on Vision 2047 (April 2026).</p>', top=True), 'white', 'ev')
 body += sec(split(
     '<p class="eyebrow">Women in STEM</p><h2>Opening the factory floor to women</h2>'
     '<p>In December 2025 the Confederation of Indian Industry gave AARTI Foundation a Special Recognition in the Young Organisation category of its Awards for Excellence in Women in STEM.</p>' +
@@ -69,7 +69,13 @@ body += sec(head('What the centres offer', 'Technologies and enterprises') + gri
     flat('Solar wool charkha', 'A solar-powered version of the Bageshwari charkha that raises a spinner\'s daily output.'),
     flat('Pico-hydro cold storage', 'Cold storage for hill produce run on small streams, so that farmers can wait for a fair price.'),
     flat('Air-cooled vending cart', 'A low-cost cart that keeps fruit and vegetables fresh through the selling day.')], 4))
-body += sec(split(fig('isvc-audience.jpg', 'Villagers at the launch of an Integrated Smart Village Centre', 'Launch of an Integrated Smart Village Centre, Champawat district, 2026.'),
+champawat = '<figure class="champawat" id="champawat">' + slideshow([
+    ('champawat-opening.webp', 'Ribbon cutting at the opening of the Integrated Smart Village Centre in Champawat'),
+    ('champawat-address.webp', 'A speaker addresses the community at the launch in Champawat'),
+    ('champawat-centre.webp', 'Guests at the entrance to the Integrated Smart Village Centre'),
+    ('champawat-community.webp', 'Community members and guests outside the centre in Champawat')
+], 'Integrated Smart Village Centre opening in Champawat') + '<figcaption class="cap">Launch of an Integrated Smart Village Centre, Champawat district, 2026.</figcaption></figure>'
+body += sec(split(champawat,
                   head('Recognition and partners', 'A model others can copy') + tick([
                       'First prize for the RuTAGe Smart Village Centre framework at the Social Stock Exchange event of the National Stock Exchange, Varanasi, 31 August 2024',
                       'Harit Khulgad Nari Shakti Utsav, Almora, January 2026, with our partner NEHIR Himalayan Sansthan',
@@ -86,7 +92,7 @@ body = sec(head('For students and young engineers', 'Learn on real machines, wor
     O('Projects on industry problems', 'B.Tech., M.Tech. and Ph.D. projects on problem statements from our industry partners, through IIT Roorkee faculty.'),
     O('Internships at AARTI', 'Work with our teams on programmes, facilities and start-up support.'),
     O('Drone and EV workshops', 'Five-day drone technology workshops and EV capacity-building courses at your college or ours.'),
-    O('Seats in Business Accelerator cohorts', 'Places for students and young founders in every cohort.'),
+    O('Business Accelerator cohorts', 'Places for young founders in every cohort.'),
     O('AARTI Industry Fellowship', 'A paid semester inside a partner company, with a faculty mentor and a defined problem to solve.', 'soon'),
     O('Certified micro-credentials', 'Stackable certificates in smart manufacturing, automation, EV and drone operations.', 'soon'),
     O('Women in STEM sponsored seats', 'Sponsored places for women in automation, EV and remote pilot courses.', 'soon')]), 'white', 'students')
@@ -107,6 +113,7 @@ body += sec(head('For industry', 'Research, people and a place to try things') +
     O('Membership of the Centre for Precision Manufacturing', 'Shape the research agenda and get priority access to facilities and students.'),
     O('CSR partnerships', 'Skilling, Women in STEM and Smart Village programmes with clear outcomes and reporting.'),
     O('Business Accelerator cohorts for your suppliers', 'Nominate your MSME suppliers to a cohort.'),
+    card('CXO Leadership Course with iHUB', 'A leadership course for senior executives, offered in collaboration with iHUB DivyaSampark, IIT Roorkee.', tag='Opens in 2027', tagcls='soon'),
     O('Industry 4.0 readiness assessment', 'An assessment of your plant and a practical roadmap, starting with what pays back first.', 'soon'),
     O('Pilot-line trials', 'Try automation, vision and robot solutions on our lines before you buy.', 'soon'),
     O('Supplier development programmes', 'Cluster programmes for an OEM\'s suppliers on quality, delivery and digital readiness.', 'soon'),
@@ -141,7 +148,6 @@ body += sec(head('Partners', 'Agreements and partnerships in force') + '<table>'
             '<tr><th>Notofire</th><td>Research and internships, 2024</td></tr>'
             '<tr><th>Rallis India Limited</th><td>Integrated Smart Village Centres, December 2025</td></tr>'
             '<tr><th>Continuing Education Centre, IIT Roorkee</th><td>Courses and certification, May 2025</td></tr>'
-            '<tr><th>JBIT Dehradun</th><td>Drone and EV courses, with the Continuing Education Centre, 2025</td></tr>'
             '<tr><th>NEHIR Himalayan Sansthan</th><td>Partner for the RuTAGe Smart Village Centre at Khunt, Almora</td></tr></table>', 'white')
 body += cta('Start a conversation about partnering with AARTI')
 page('partner.html', 'Partner with us', 'Partner with AARTI Foundation at IIT Roorkee: sponsored research, workforce training, centre membership, start-up pilots and CSR partnerships (CSR-1 registered).', body,
@@ -152,7 +158,11 @@ body = sec('<p class="eyebrow">Awards</p><h2>Recognition</h2>' +
            award('2026', 'Grand Jury Winner, Section 8 Accelerator category', 'CII Industry Academia Partnership Awards 2026. The award was received on 27 November 2026 by Prof. K. K. Pant, Prof. Vivek Kumar Malik, Prof. Akshay Dvivedi, Ms Shinjinee Mishra and Mr Vishal Tiwari.') +
            '<div style="max-width:820px;margin:4px 0 34px">' + fig('award-cii-2026.jpg', 'The Grand Jury award being received on stage at the CII Global Summit on Industry-Academia Partnership', 'The Grand Jury award being received at the CII Global Summit on Industry-Academia Partnership, New Delhi, 27 November 2026.', 1400, 980) + '</div>' +
            award('2025', 'Special Recognition, Young Organisation category', 'CII Awards for Excellence in Women in STEM 2025, presented in New Delhi on 17 December 2025.') +
+           '<figure style="max-width:820px;margin:4px 0 34px"><div style="aspect-ratio:598/353;overflow:hidden;border-radius:var(--radius)">' +
+           img('award-stem-2025.png', 'Award recipients on stage at the CII Global Summit in New Delhi', 603, 435) +
+           '</div><figcaption class="cap">CII Awards for Excellence in Women in STEM, New Delhi, 17 December 2025.</figcaption></figure>' +
            award('2024', 'First prize, RuTAGe Smart Village Centre framework', 'Social Stock Exchange event of the National Stock Exchange, Varanasi, 31 August 2024.') +
+           '<div style="max-width:820px;margin:4px 0 34px">' + fig('award-rutage-2024.png', 'The RuTAGe Smart Village Centre team receiving first prize on stage', 'First prize for the RuTAGe Smart Village Centre framework at the NSE Social Stock Exchange event in Varanasi, 31 August 2024.', 901, 624) + '</div>' +
            '<div class="split" style="margin-top:40px"><blockquote>When industry and academia work as true partners, ideas become technologies, technologies become enterprises, and enterprises create national value.<footer>Prof. K. K. Pant, Director, IIT Roorkee</footer></blockquote>'
            '<blockquote>Strong industry-academia partnerships are the foundation of a self-reliant, innovation-led India. AARTI gives startups, industry and our researchers a common platform to co-create solutions, and this award motivates us to build deeper and more lasting collaborations.<footer>Prof. Vivek Kumar Malik, Dean, Sponsored Research and Industrial Consultancy, IIT Roorkee</footer></blockquote></div>', 'navy')
 body += sec(split(head('Milestones', 'The story so far') + '<ul class="tl">' + ''.join('<li><time>%s</time><b>%s</b> %s</li>' % x for x in [

@@ -48,7 +48,7 @@ def conference_highlights():
         ('04', 'Industry and academia', 'Inaugural session',
          'The opening session brought together representatives from industry and academia.', 'Conference speakers seated on the dais'),
         ('05', 'Technology on display', 'Engineering demonstration',
-         'Delegates examined the equipment and discussed its operation with exhibitors.', 'Visitors examining an engineering exhibit'),
+         'Exhibitors showed delegates how the equipment works.', 'Visitors examining an engineering exhibit'),
         ('06', 'Conversations on campus', 'Delegate interaction',
          'Conference participants exchanged ideas between technical sessions.', 'Delegates in conversation outdoors at IIT Roorkee'),
         ('08', 'The TTTMS community', 'Conference gathering',

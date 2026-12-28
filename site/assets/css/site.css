@@ -315,41 +315,51 @@ figure img[src*="award-rutage-2024.png"]{width:104.77%;max-width:none;height:aut
 @media(max-width:600px){.home-controls{padding-right:44px;min-height:72px}}
 
 /* Home conference carousel */
-.vision{--inset:max(5vw,(100vw - 1360px)/2);position:relative;background:linear-gradient(115deg,#110543,#241075 55%,#110543);color:#fff;overflow:hidden;touch-action:pan-y pinch-zoom}
-.vision-slide:not([hidden]){display:flex;align-items:center;min-height:clamp(485px,35vw,660px)}
-.vision-slide img{position:absolute;inset:0 0 0 auto;width:56%;height:100%;object-fit:cover;object-position:50% 38%;mask-image:linear-gradient(90deg,transparent,#000 12%)}
-.vision-copy{position:relative;padding:44px 0 112px;margin-left:var(--inset);width:calc(44% - var(--inset))}
-.vision-label,.vision time{font-size:13px;letter-spacing:.12em;font-weight:650;text-transform:uppercase}
-.vision-label{display:flex;align-items:center;gap:14px;color:#ffc346}
-.vision-label:before{content:"";width:36px;height:2px;background:currentColor}
-.vision-label span{border-left:1px solid #ffffff60;padding-left:14px;color:#fff}
-.vision h2{color:#fff;font:600 clamp(38px,3.45vw,68px)/1.06 "Source Serif",serif;margin:26px 0 12px;letter-spacing:-.025em;text-wrap:balance}
-.vision strong{display:block;color:#ffca56;font-size:clamp(17px,1.25vw,23px);font-weight:550;line-height:1.35}
-.vision p{font-size:clamp(16px,1.1vw,20px);line-height:1.55;text-align:left;margin:18px 0 10px;color:#eeeaff;max-width:45ch}
-.vision time{color:#c8c2e7;letter-spacing:.06em;font-size:12px}
-.vision-nav:not([hidden]){display:flex;position:absolute;left:var(--inset);bottom:34px;align-items:center;gap:14px;font:500 13px var(--sans);font-variant-numeric:tabular-nums}
-.vision button{background:transparent;color:white;border:1px solid #ffffff70;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:22px;cursor:pointer}
+.vision{
+ --inset:clamp(40px,6.5vw,168px);
+ position:relative;isolation:isolate;overflow:hidden;color:white;touch-action:pan-y pinch-zoom;
+ background:radial-gradient(ellipse at 47% 110%,#452691,transparent 53%),linear-gradient(120deg,#0a0832,#211061 52%,#160c48);
+}
+.vision:before{content:"";position:absolute;z-index:-1;inset:0 54% 0 0;background:repeating-radial-gradient(circle at 112% 128%,transparent 0 28px,#e2d9ff15 29px,transparent 30px);mask-image:linear-gradient(140deg,transparent 52%,black)}
+.vision-slide:not([hidden]){display:flex;align-items:center;min-height:clamp(510px,34vw,740px)}
+.vision-slide img{position:absolute;inset:0 0 0 auto;width:54%;height:100%;object-fit:cover;object-position:50% 36%;mask-image:linear-gradient(90deg,transparent,#000 9%)}
+.vision-slide img[src*="0656.webp"]{object-position:65% top}
+.vision-slide img[src*="tttms2026/01."],.vision-slide img[src*="tttms2026/08."],.vision-slide img[src*="tttms2026/04."]{object-fit:contain}
+.vision-copy{position:relative;width:calc(43% - var(--inset));margin-left:var(--inset);padding:44px 0 110px;hyphens:none}
+.vision-label,.vision time{font:650 13px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+.vision-label{display:flex;align-items:center;gap:14px;color:#ffce5b}
+.vision-label:before{content:"";width:32px;height:3px;background:currentColor}
+.vision-label span{border-left:1px solid #ffffff60;padding-left:14px;color:#f2edff}
+.vision h2{color:white;font:680 clamp(35px,3.43vw,72px)/1.075 var(--sans);letter-spacing:-.047em;margin:26px 0 16px;text-wrap:balance;hyphens:none}
+.vision strong{display:block;color:#ffd065;font:560 clamp(17px,1.21vw,24px)/1.38 var(--sans);letter-spacing:-.012em;text-wrap:pretty}
+.vision p{font:420 clamp(16px,1.06vw,21px)/1.57 var(--sans);text-align:left;text-wrap:pretty;hyphens:none;margin:16px 0;color:#e3e0f6;max-width:43ch}
+.vision time{font-weight:520;letter-spacing:.065em;color:#ccc5ed}
+.vision-nav:not([hidden]){display:flex;position:absolute;left:var(--inset);bottom:34px;align-items:center;gap:13px;font:550 13px var(--sans);font-variant-numeric:tabular-nums;color:#cac2e6}
+.vision-nav span{color:white}
+.vision button{background:#ffffff0d;color:white;border:1px solid #ffffff66;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:22px;cursor:pointer}
 .vision button:last-child{font-size:15px;border-color:transparent}
-.vision button:hover{background:#ffffff26}
-.vision progress{height:3px;width:clamp(60px,8vw,145px);border:0;background:#ffffff40}
+.vision button:hover,.vision button:focus-visible{background:#ffcb53;color:#160c48}
+.vision progress{height:4px;width:clamp(60px,7vw,155px);border:0;border-radius:6px;overflow:hidden;background:#ffffff40}
 .vision progress::-webkit-progress-bar{background:transparent}
-.vision progress::-webkit-progress-value{background:#ffc346}
-.vision progress::-moz-progress-bar{background:#ffc346}
+.vision progress::-webkit-progress-value{background:#ffcb53}
+.vision progress::-moz-progress-bar{background:#ffcb53}
+@media(max-width:1120px) and (min-width:901px){
+ .vision{--inset:4vw}
+ .vision-slide img[src*="tttms2026/"]{object-fit:contain}
+}
 @media(max-width:900px){
  .vision{--inset:6vw}
+ .vision:before{right:0}
  .vision-slide:not([hidden]){display:block;min-height:0}
- .vision-slide img{position:static;width:100%;height:auto;aspect-ratio:1.6;mask-image:none}
- .vision-copy{width:88%;padding:26px 0 90px;min-height:350px}
- .vision h2{font-size:clamp(30px,6vw,42px);margin:16px 0 8px}
- .vision-label{font-size:11px;gap:9px}
+ .vision-slide img{position:static;width:100%;height:auto;aspect-ratio:1.6;mask-image:linear-gradient(0deg,transparent,#000 9%)}
+ .vision-copy{width:88%;padding:24px 0 86px;min-height:360px}
+ .vision h2{font-size:clamp(29px,6vw,42px);margin:16px 0 10px}
+ .vision-label,.vision time{font-size:11px;gap:9px}
  .vision p{margin:12px 0 6px}
  .vision-nav:not([hidden]){bottom:22px;gap:10px}
 }
+@media(max-width:380px){.vision-copy{min-height:392px}}
 @media(prefers-reduced-motion:no-preference){
  .vision-slide:not([hidden]){animation:vision-in .45s ease-out}
  @keyframes vision-in{from{opacity:.4}to{opacity:1}}
 }
-@media(max-width:380px){.vision-copy{min-height:376px}}
-.vision-slide img[src*="vision2047/0656.webp"]{object-position:65% top}
-/* Keep everyone in the wide TTTMS photographs in frame. */
-.vision-slide img[src*="tttms2026/"]{object-fit:contain;mask-image:none;background:#100936}

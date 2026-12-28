@@ -375,20 +375,19 @@ if (bookingFacility && new URLSearchParams(location.search).get('facility') === 
     frames.setAttribute('aria-live', stop ? 'polite' : 'off');
     schedule();
   }
-  function manual(step) { playback(true); show(step); }
-  prev.onclick = () => manual(-1);
-  next.onclick = () => manual(1);
+  prev.onclick = () => show(-1);
+  next.onclick = () => show(1);
   pause.onclick = () => playback(!paused);
   root.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') manual(1);
-    if (e.key === 'ArrowLeft') manual(-1);
+    if (e.key === 'ArrowRight') show(1);
+    if (e.key === 'ArrowLeft') show(-1);
   });
   root.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
   root.addEventListener('touchend', e => {
     if (!start) return;
     const dx = e.changedTouches[0].clientX - start.clientX;
     const dy = e.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) manual(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) show(dx < 0 ? 1 : -1);
   });
   nav.hidden = false;
   playback(paused);

@@ -24,8 +24,8 @@ body += sec(head('Start-ups and technology', 'Four products in mobility and manu
          'Creatara’s modular platform uses the same chassis and electronics across different electric two-wheeler designs.',
          'creatara-ev.png', 'Creatara electric two-wheeler'),
     case('Drone propulsion', 'IINDEPRO Dynamics',
-         'IINDEPRO designs and manufactures brushless DC motors and propulsion systems for drones in India. The EB-4220 motor is shown here.',
-         'iindepro-eb4220.jpg', 'IINDEPRO EB-4220 brushless drone motor'),
+         'IINDEPRO designs and manufactures brushless DC motors and propulsion systems for drones in India.',
+         'iindepro-motor-components.png', 'Exploded view of a brushless motor showing its internal components'),
     case('Battery manufacturing', 'Maestrotech Systems',
          'The automatic sorter groups lithium-ion cells with similar electrical characteristics before they are welded into battery packs.',
          'maestrotech-sorter.jpg', 'Maestrotech automatic battery cell sorting machine')], 2) + credit(IITR_CREDIT), '', 'supported')

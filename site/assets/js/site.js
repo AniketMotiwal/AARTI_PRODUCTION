@@ -268,11 +268,35 @@
   if (!box) { return; }
   var slides = box.querySelectorAll('.ifs-slide'), th = box.querySelectorAll('.ifs-thumbs button'), bar = box.querySelector('.ifs-bar i');
   var n = slides.length, cur = 0, DUR = 4500, t0 = null, paused = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var controls = box.parentElement.querySelector('.home-controls'), stopped = false;
+  if (controls) {
+    var toggle = controls.querySelector('button'), startX, startY;
+    toggle.hidden = !!still;
+    toggle.addEventListener('click', function () {
+      stopped = !stopped;
+      toggle.textContent = stopped ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label', stopped ? 'Play slideshow' : 'Pause slideshow');
+    });
+    box.addEventListener('touchstart', function (e) {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+    }, {passive:true});
+    box.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - startY)) show(cur + (dx < 0 ? 1 : -1));
+      paused = false;
+    }, {passive:true});
+  }
   function show(i) {
     cur = (i + n) % n;
     for (var k = 0; k < n; k++) { slides[k].classList.toggle('on', k === cur); th[k].classList.toggle('on', k === cur); }
+    if (controls) controls.querySelector('.cap').textContent = slides[cur].querySelector('img').alt;
+    for (var j = 0; j < n; j++) {
+      slides[j].setAttribute('aria-hidden', j !== cur);
+      th[j].setAttribute('aria-pressed', j === cur);
+    }
     t0 = null;
   }
+  show(0);
   Array.prototype.forEach.call(th, function (b, i) { b.addEventListener('click', function () { show(i); }); });
   box.addEventListener('pointerenter', function () { paused = true; });
   box.addEventListener('pointerleave', function () { paused = false; });
@@ -281,7 +305,7 @@
   function tick(ts) {
     var dt = last ? ts - last : 0; last = ts;
     if (t0 === null) { t0 = 0; }
-    if (!paused && !document.hidden) { t0 += dt; }
+    if (!paused && !stopped && !document.hidden) { t0 += dt; }
     if (bar) { bar.style.transform = 'scaleX(' + Math.min(1, t0 / DUR) + ')'; }
     if (t0 >= DUR) { show(cur + 1); }
     requestAnimationFrame(tick);
@@ -319,3 +343,56 @@ const bookingFacility = document.querySelector('#book select[name="facility"]');
 if (bookingFacility && new URLSearchParams(location.search).get('facility') === 'CPM') {
   bookingFacility.value = 'Centre for Precision Manufacturing';
 }
+
+// Conference highlights on the home page.
+(() => {
+  const root = document.querySelector('.vision');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.vision-slide')];
+  const nav = root.querySelector('.vision-nav');
+  const [prev, next, pause] = nav.querySelectorAll('button');
+  const frames = root.querySelector('.vision-frames');
+  let index = 0, timer, start;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && visible && !document.hidden) timer = setTimeout(() => show(1), 7000);
+  }
+  function show(step) {
+    slides[index].hidden = true;
+    index = (index + step + slides.length) % slides.length;
+    slides[index].hidden = false;
+    nav.querySelector('span').textContent = String(index + 1).padStart(2, '0');
+    nav.querySelector('progress').value = index + 1;
+    slides[(index + 1) % slides.length].querySelector('img').loading = 'eager';
+    schedule();
+  }
+  function playback(stop) {
+    paused = stop;
+    pause.textContent = stop ? '▶' : 'Ⅱ';
+    pause.setAttribute('aria-label', stop ? 'Play slideshow' : 'Pause slideshow');
+    frames.setAttribute('aria-live', stop ? 'polite' : 'off');
+    schedule();
+  }
+  function manual(step) { playback(true); show(step); }
+  prev.onclick = () => manual(-1);
+  next.onclick = () => manual(1);
+  pause.onclick = () => playback(!paused);
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') manual(1);
+    if (e.key === 'ArrowLeft') manual(-1);
+  });
+  root.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+  root.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) manual(dx < 0 ? 1 : -1);
+  });
+  nav.hidden = false;
+  playback(paused);
+  slides[1].querySelector('img').loading = 'eager';
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(root);
+})();

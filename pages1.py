@@ -14,7 +14,57 @@ IITR_CREDIT = ('The Industry Accelerator and the Centre of Excellence are projec
                'AARTI Foundation carries out the industry-facing work of these projects under its Memorandum of Understanding with IIT Roorkee.')
 
 # ---------------------------------------------------------------- HOME
-body = '''
+def conference_highlights():
+    # Captions describe the session. Roles are those held during the conference.
+    slides = [
+        ('1918', 'Shri Kavinder Gupta', 'Governor of Himachal Pradesh',
+         'Inauguration of the industrial automation facilities at the Centre for Precision Manufacturing.', 'Guests cutting the ribbon at the new facility'),
+        ('3528', 'Shri J. P. Nadda', 'Union Minister of Health and Family Welfare',
+         'Virtual address to the Vision 2047 conference at IIT Roorkee.', 'Conference screen showing the virtual address from the Ministry of Health and Family Welfare'),
+        ('3337', 'Dr. Jitendra Singh', 'Union Minister of State (Independent Charge) for Science and Technology',
+         'Virtual address to researchers, industry leaders and students.', 'Virtual speaker projected on the auditorium screen'),
+        ('0656', 'Dr. Dhan Singh Rawat', 'Minister of Higher Education, Uttarakhand',
+         'Address on the closing day of the Vision 2047 conference.', 'Dr. Dhan Singh Rawat smiling at the lectern during his address'),
+        ('0694', 'Prof. K. K. Pant', 'Director, IIT Roorkee',
+         'Guest felicitation at the inaugural session of Vision 2047.', 'Prof. Pant at the centre of a plaque presentation on stage'),
+    ]
+    panel = [
+        ('0750', 'Industry and academia', 'Panel discussion',
+         'Industry leaders and educators discuss how to prepare students for work.', 'Three panellists seated on the conference stage'),
+        ('0730', 'Hands-on learning', 'Industry and education',
+         'The session explores how practical training can complement classroom learning.', 'A panellist speaking at the flower-lined lectern'),
+        ('0772', 'Honouring the speakers', 'Guest felicitation',
+         'Conference organisers present a commemorative plaque at IIT Roorkee.', 'A guest receiving a plaque on stage'),
+    ]
+    slides.extend(panel)
+    closing_day = {'0656'} | {slide[0] for slide in panel}
+    frames = []
+    for i, (photo, title, role, caption, alt) in enumerate(slides):
+        date = '26' if photo in closing_day else '24'
+        frames.append(f"""
+        <div class="vision-slide" role="group" aria-label="{i+1} of {len(slides)}"{' hidden' if i else ''}>
+          {img('vision2047/'+photo+'.webp', alt, 1800, 1200, lazy=i>0)}
+          <div class="vision-copy">
+            <div class="vision-label">Vision 2047 <span>IIT Roorkee</span></div>
+            <h2>{e(title)}</h2>
+            <strong>{e(role)}</strong>
+            <p>{e(caption)}</p>
+            <time datetime="2026-04-{date}">{date} April 2026</time>
+          </div>
+        </div>""")
+    return f"""
+    <section class="vision" aria-label="Vision 2047 conference highlights" aria-roledescription="carousel">
+      <div class="vision-frames">{''.join(frames)}</div>
+      <div class="vision-nav" hidden>
+        <button aria-label="Previous slide">←</button>
+        <span>01</span><progress value="1" max="{len(slides)}"></progress>{len(slides):02}
+        <button aria-label="Next slide">→</button>
+        <button aria-label="Pause slideshow">Ⅱ</button>
+      </div>
+    </section>"""
+
+
+body = conference_highlights() + '''
 <section class="hero"><div class="wrap">
 <div>
 <a class="badge" href="awards.html"><i>New</i> Grand Jury Winner, CII Industry Academia Partnership Awards 2026</a>

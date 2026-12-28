@@ -109,7 +109,7 @@ def cta(h, btn='Talk to us', href='contact.html'):
 
 def booking(facility):
     """Booking form for a visit or a training batch; facility is 'iFactory' or 'CPM'."""
-    opts = ['iFactory (Industry 4.0 experience centre)', 'Centre for Precision Manufacturing', 'Both']
+    opts = ['iFactory (Industry 4.0 experience centre)', 'Centre for Precision Manufacturing', 'Electric Vehicle (EV)', 'Both (iFactory and CPM)']
     sel = 0 if facility == 'iFactory' else 1
     fo = ''.join('<option%s>%s</option>' % (' selected' if i == sel else '', o) for i, o in enumerate(opts))
     form = ('<form class="enq" data-to="%s" data-subject="Booking request"><label>Your name<input name="name" data-l="Name" required autocomplete="name"></label>'

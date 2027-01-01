@@ -2,11 +2,10 @@ from tpl import *
 from pages1 import IITR_CREDIT
 
 
-def case(tag, name, what, photo, alt, who=''):
-    founder = '<p class="small">%s</p>' % e(who) if who else ''
+def case(name, photo, alt):
     return ('<article class="card product"><div class="product-photo">%s</div>'
-            '<div class="in"><span class="tag">%s</span><h3>%s</h3>%s<p>%s</p></div></article>') % (
-                img(photo, alt, 500, 300), e(tag), e(name), founder, e(what))
+            '<div class="in"><h3>%s</h3></div></article>') % (
+                img(photo, alt, 500, 300), e(name))
 
 
 # ---------------------------------------------------------------- STARTUPS
@@ -17,18 +16,10 @@ body = sec(head('The journey', 'From a working idea to a product a factory can m
     flat('4. Reach the market', 'Pilots with industry partners, guidance on testing and certification, and introductions to customers and funders.')], 4), 'white')
 
 body += sec(head('Start-ups and technology', 'Four products in mobility and manufacturing') + grid([
-    case('Inclusive mobility', 'Yali Mobility Pvt. Ltd.',
-         'A docking system secures the wheelchair inside the electric vehicle so users can travel without transferring to another seat.',
-         'yali-vehicle.png', 'Yali wheelchair-accessible electric vehicle', 'Founder and CEO: Mr Sakthivel Thayappahn'),
-    case('Electric mobility', 'Creatara Mobility Pvt. Ltd.',
-         'Creatara’s modular platform uses the same chassis and electronics across different electric two-wheeler designs.',
-         'creatara-ev.png', 'Creatara electric two-wheeler'),
-    case('Drone propulsion', 'IINDEPRO Dynamics',
-         'IINDEPRO designs and manufactures brushless DC motors and propulsion systems for drones in India.',
-         'iindepro-motor-components.png', 'Exploded view of a brushless motor showing its internal components'),
-    case('Battery manufacturing', 'Maestrotech Systems',
-         'The automatic sorter groups lithium-ion cells with similar electrical characteristics before they are welded into battery packs.',
-         'maestrotech-sorter.jpg', 'Maestrotech automatic battery cell sorting machine')], 2) + credit(IITR_CREDIT), '', 'supported')
+    case('Yali Mobility Pvt. Ltd.', 'yali-vehicle.png', 'Yali wheelchair-accessible electric vehicle'),
+    case('Creatara Mobility Pvt. Ltd.', 'creatara-ev.png', 'Creatara electric two-wheeler'),
+    case('IINDEPRO Dynamics', 'iindepro-motor-components.png', 'Exploded view of a brushless motor showing its internal components'),
+    case('Maestrotech Systems', 'maestrotech-sorter.jpg', 'Maestrotech automatic battery cell sorting machine')], 2) + credit(IITR_CREDIT), '', 'supported')
 
 body += sec(split(
     head('Taken to industry', 'We put start-ups in front of the people who buy') +

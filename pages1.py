@@ -207,9 +207,9 @@ body += sec(head('Our team', 'The people who run AARTI', 'A small team, backed b
             M('Ankit Trivedi', 'Chief Executive Officer', 'Operations, Finance and Compliance', 'ankit-trivedi-white.png') +
             M('Shinjinee Mishra', 'Chief Operating Officer', 'Programmes, Partnerships, Cohorts, Women Empowerment and Rural Innovation', 'team-shinjinee-mishra.png') +
             M('Vishal Tiwari', 'Accountable Manager, RPTO', 'Remote Pilot Training at Greater Noida', 'team-vishal-tiwari.jpg') +
-            M('Navjot Singh', 'Programmes and Outreach', 'Events, Visits and Reporting', 'team-navjot-singh.jpg') +
-            M('Aniket Motiwal', 'Web and Digital', 'Website and Digital Communication', 'team-aniket-motiwal.png') +
-            M('Yeshika Sharma', 'Accounts and Compliance', 'Accounts, Payments and Statutory Returns', 'team-yeshika-sharma.jpg') + '</div>', '', 'team')
+            M('Navjot Singh', 'Project Officer', 'Events, Visits and Reporting', 'team-navjot-singh.jpg') +
+            M('Aniket Motiwal', 'Digital Information Manager', 'Website and Digital Communication', 'team-aniket-motiwal.png') +
+            M('Yeshika Sharma', 'Project Officer', 'Accounts, Payments and Statutory Returns', 'team-yeshika-sharma.jpg') + '</div>', '', 'team')
 
 body += cta('Read our statutory information and policies', 'Disclosures', 'disclosures.html')
 page('about.html', 'About', 'About AARTI Foundation: mandate, vision and mission, relationship with IIT Roorkee, ICAT and the Ministry of Heavy Industries, Board of Directors and leadership.', body,
